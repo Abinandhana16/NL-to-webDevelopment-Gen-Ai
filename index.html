@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Website Generator | Create in Seconds</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="dark-theme">
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-magic"></i>
+                <h1>AI Website Generator</h1>
+            </div>
+            <div class="controls">
+                <button id="theme-toggle" title="Toggle Theme">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </header>
+
+        <main class="dashboard">
+            <!-- Left Sidebar: Creator Tools -->
+            <aside class="sidebar glass">
+                <div class="sidebar-header">
+                    <h3><i class="fas fa-pen-nib"></i> Describe Your Website</h3>
+                </div>
+                
+                <textarea id="prompt-input" placeholder="e.g., Create a modern portfolio for a freelance photographer with a dark theme and gallery section..."></textarea>
+                
+                <div class="example-tags">
+                    <span>Portfolio</span>
+                    <span>Blog</span>
+                    <span>E-commerce</span>
+                    <span>Landing Page</span>
+                </div>
+
+                <button id="generate-btn">
+                    <span class="btn-text">Generate Website</span>
+                    <div class="loader-small hidden"></div>
+                </button>
+
+                <div class="instructions">
+                    <h4>Quick Steps:</h4>
+                    <ul>
+                        <li><i class="fas fa-magic"></i> Enter a prompt</li>
+                        <li><i class="fas fa-bolt"></i> Click Generate</li>
+                        <li><i class="fas fa-download"></i> Download result</li>
+                    </ul>
+                </div>
+            </aside>
+
+            <!-- Main Content Area: Website Preview -->
+            <section class="content-area">
+                <div class="tabs glass">
+                    <button class="tab-btn active" data-tab="preview"><i class="fas fa-eye"></i> Live Preview</button>
+                    <button class="tab-btn" data-tab="code"><i class="fas fa-code"></i> Source Code</button>
+                    <button id="download-btn" class="secondary-btn hidden"><i class="fas fa-download"></i> Download .html</button>
+                </div>
+
+                <div class="viewer-container glass">
+                    <div id="preview-tab" class="tab-content active">
+                        <iframe id="live-preview" srcdoc="<style>body{font-family:'Inter',sans-serif;display:flex;justify-content:center;align-items:center;height:100vh;margin:0;color:#888;background:#f8fafc;} </style> <body>Your website will appear in the center here...</body>"></iframe>
+                        <div id="generation-loader" class="hidden">
+                            <div class="spinner"></div>
+                            <p>Gemini is crafting your website...</p>
+                        </div>
+                    </div>
+                    <div id="code-tab" class="tab-content">
+                        <pre id="code-display" class="fira-code"><code>&lt;!-- Code will appear here after generation --&gt;</code></pre>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 AI Website Generator. Built with <i class="fas fa-heart"></i> & Flask.</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
